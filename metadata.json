@@ -1,0 +1,6 @@
+{
+  "name": "A Birthday Surprise for Hafsa",
+  "description": "An interactive, cinematic anime-inspired digital storybook created especially for Hafsa's early birthday surprise, complete with animated characters, a rose offering scene, 3D sakura sanctuary, birthday cake celebration, and wax-sealed letter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

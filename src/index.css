@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-arabic: "Tajawal", "DM Sans", system-ui, sans-serif;
+
+  --color-blush-50: #fdf8f9;
+  --color-blush-100: #f9edf1;
+  --color-blush-200: #f2d5df;
+  --color-blush-300: #e7b1c3;
+  --color-rose-brand: #c23b5a;
+  --color-rose-deep: #8f223d;
+  --color-champagne: #c9a461;
+  --color-champagne-light: #e5cea0;
+  --color-ink: #2d1a22;
+  --color-ink-muted: #6e4f5b;
+  --color-twilight: #1b1019;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  [dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+/* 3D Book Page Flip Helpers */
+.book-perspective {
+  perspective: 2200px;
+}
+
+.book-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.book-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Soft paper grain texture without external assets */
+.paper-surface {
+  background-color: #fffdfb;
+  background-image:
+    radial-gradient(rgba(201, 164, 97, 0.08) 1px, transparent 0),
+    linear-gradient(180deg, rgba(249, 237, 241, 0.45) 0%, rgba(255, 253, 251, 0.9) 18%, rgba(255, 253, 251, 0.95) 82%, rgba(242, 213, 223, 0.3) 100%);
+  background-size: 26px 26px, 100% 100%;
+}
+
+/* Gentle sakura petal drift & candle flicker */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) rotateX(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--sway-x, 80px), 108vh, 0) rotate(var(--rot, 360deg)) rotateX(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: translateX(-50%) scale(1, 1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: translateX(-50%) scale(0.92, 1.08) rotate(2deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.06, 0.95) rotate(-1deg);
+    opacity: 0.88;
+  }
+  75% {
+    transform: translateX(-50%) scale(0.96, 1.05) rotate(1.5deg);
+    opacity: 0.98;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translate(-50%, 0) scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(calc(-50% + 14px), -54px) scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes floatBalloon {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(2.5deg);
+  }
+}
+
+@keyframes gentleHairSway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes gentleBreathe {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scaleY(1.012);
+  }
+}
+
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes clickHeartRise {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.45);
+    opacity: 0.95;
+  }
+  30% {
+    transform: translate3d(calc(-50% + var(--hx, 0px) * 0.35), calc(-50% - 28px), 0) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(calc(-50% + var(--hx, 0px)), calc(-50% - 110px), 0) scale(0.75) rotate(var(--hr, 12deg));
+    opacity: 0;
+  }
+}
+
+@keyframes confettiDrop {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--cx, 40px), 105vh, 0) rotate(var(--cr, 540deg));
+    opacity: 0;
+  }
+}
+
+@keyframes chibiBounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+.animate-petal {
+  animation: petalFall var(--dur, 11s) linear var(--delay, 0s) infinite;
+}
+
+.animate-candle-flame {
+  animation: candleFlicker 0.9s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-smoke {
+  animation: smokeRise 1.6s ease-out forwards;
+}
+
+.animate-balloon {
+  animation: floatBalloon var(--bdur, 5.5s) ease-in-out var(--bdelay, 0s) infinite;
+}
+
+.animate-hair-sway {
+  animation: gentleHairSway 3.6s ease-in-out infinite;
+  transform-origin: center top;
+}
+
+.animate-breathe {
+  animation: gentleBreathe 3.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-twinkle {
+  animation: starTwinkle var(--sdur, 3s) ease-in-out var(--sdelay, 0s) infinite;
+}
+
+.animate-click-heart {
+  animation: clickHeartRise 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-confetti {
+  animation: confettiDrop var(--cdur, 5.5s) linear var(--cdelay, 0s) infinite;
+}
+
+.animate-chibi-bounce {
+  animation: chibiBounce var(--cbdur, 1.3s) ease-in-out var(--cbdelay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal,
+  .animate-candle-flame,
+  .animate-balloon,
+  .animate-hair-sway,
+  .animate-breathe,
+  .animate-twinkle,
+  .animate-confetti,
+  .animate-chibi-bounce {
+    animation: none !important;
+  }
+}
